@@ -1,0 +1,8 @@
+name = "idnet2021-portal-pelanggan"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding = "IDNET_DB"
+database_name = "idnet2021_db"
+database_id = "<DATABASE_ID>"
