@@ -1,5 +1,5 @@
 const GITHUB_ASSET_BASE = 'https://raw.githubusercontent.com/idnet2021/idnet2021-payment/main';
-const ADMIN_WA_NUMBER = '6287771410642'; // Ganti nomor WA admin (format 62...)
+const ADMIN_WA_NUMBER = '6287771410642';
 
 const WEB_MANIFEST = {
   name: 'IDNET2021 - Portal Pelanggan',
@@ -345,7 +345,7 @@ async function handlePublicAsset(request,url){
     if(url.pathname.endsWith('.ico'))headers.set('content-type','image/x-icon');
     else if(url.pathname.endsWith('.png'))headers.set('content-type','image/png');
     headers.set('cache-control','public, max-age=86400');
-    headers.set('x-content-type-options':'nosniff');
+    headers.set('x-content-type-options','nosniff');
     return new Response(request.method==='HEAD'?null:upstream.body,{status:200,headers});
   }
 
