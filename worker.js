@@ -176,7 +176,7 @@ const money=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function labelBulan(ym){
-  if(!/^\\d{4}-\\d{2}$/.test(ym||''))return ym||'-';
+  if(!/^\d{4}-\d{2}$/.test(ym||''))return ym||'-';
   const [y,m]=ym.split('-').map(Number);
   return (NAMA_BULAN[m-1]||m)+' '+y;
 }
@@ -185,12 +185,12 @@ function buildWaLink(cust, currentBill, totalArrears, currentMonth){
   const code=cust.customer_code||'-';
   const name=cust.name||'Pelanggan';
   const msg=
-    'Halo Admin IDNET2021, saya ingin konfirmasi tagihan internet:\\n'+
-    '• Nama: '+name+'\\n'+
-    '• ID Pelanggan: '+code+'\\n'+
-    '• Tagihan '+labelBulan(currentMonth)+': '+money(currentBill)+'\\n'+
+    'Halo Admin IDNET2021, saya ingin konfirmasi tagihan internet:\n'+
+    '• Nama: '+name+'\n'+
+    '• ID Pelanggan: '+code+'\n'+
+    '• Tagihan '+labelBulan(currentMonth)+': '+money(currentBill)+'\n'+
     '• Total Tunggakan: '+money(totalArrears);
-  const cleanPhone=String(ADMIN_WA||'').replace(/\\D/g,'');
+  const cleanPhone=String(ADMIN_WA||'').replace(/\D/g,'');
   return cleanPhone
     ? ('https://wa.me/'+cleanPhone+'?text='+encodeURIComponent(msg))
     : ('https://wa.me/?text='+encodeURIComponent(msg));
