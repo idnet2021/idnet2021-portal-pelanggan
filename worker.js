@@ -144,7 +144,6 @@ button:disabled{opacity:.65;cursor:not-allowed}
       <table class="info-table">
         <tr><td class="info-k">Nama pelanggan</td><td id="rName" class="info-v">-</td></tr>
         <tr><td class="info-k">ID Pelanggan</td><td id="rCode" class="info-v">-</td></tr>
-        <tr><td class="info-k">Paket Internet</td><td id="rPkg" class="info-v">-</td></tr>
         <tr><td class="info-k">Tagihan <span id="rCurrentLabel">Bulan Ini</span></td><td id="rCurrentFee" class="info-v">-</td></tr>
       </table>
       <a id="waAdminBtn" class="wa-btn" href="#" target="_blank" rel="noopener">💬 Hubungi Admin WhatsApp</a>
@@ -221,7 +220,6 @@ async function runLookup(rawCode){
 
     $('rName').textContent=c.name||'-';
     $('rCode').textContent=c.customer_code||code.toUpperCase();
-    $('rPkg').textContent=c.package_name||'Paket Internet IDNET2021';
     $('rCurrentLabel').textContent=labelBulan(curMonth);
     $('rCurrentFee').textContent=money(curBill);
     $('waAdminBtn').href=buildWaLink(c,curBill,totalArrears,curMonth);
@@ -345,7 +343,7 @@ async function handlePublicAsset(request,url){
     if(url.pathname.endsWith('.ico'))headers.set('content-type','image/x-icon');
     else if(url.pathname.endsWith('.png'))headers.set('content-type','image/png');
     headers.set('cache-control','public, max-age=86400');
-    headers.set('x-content-type-options','nosniff');
+    headers.set('x-content-type-options':'nosniff');
     return new Response(request.method==='HEAD'?null:upstream.body,{status:200,headers});
   }
 
