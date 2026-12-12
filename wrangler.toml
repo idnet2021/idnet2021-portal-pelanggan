@@ -5,4 +5,4 @@ compatibility_date = "2025-01-01"
 [[d1_databases]]
 binding = "IDNET_DB"
 database_name = "idnet2021_db"
-database_id = "<DATABASE_ID>"
+database_id = "8d230cf2-dc2b-42f5-ad18-a6404d1464b3"
