@@ -343,7 +343,7 @@ async function handlePublicAsset(request,url){
     if(url.pathname.endsWith('.ico'))headers.set('content-type','image/x-icon');
     else if(url.pathname.endsWith('.png'))headers.set('content-type','image/png');
     headers.set('cache-control','public, max-age=86400');
-    headers.set('x-content-type-options':'nosniff');
+    headers.set('x-content-type-options', 'nosniff');
     return new Response(request.method==='HEAD'?null:upstream.body,{status:200,headers});
   }
 
